@@ -27,6 +27,16 @@
       "matchManagers": ["dockerfile", "docker-compose"],
       "matchUpdateTypes": ["patch", "minor"],
       "automerge": true
+    },
+    {
+      "description": "The commitlint hook and its config must be on the same commitlint major: one PR",
+      "matchManagers": ["pre-commit"],
+      "matchPackageNames": [
+        "alessandrojcm/commitlint-pre-commit-hook",
+        "@commitlint/config-conventional"
+      ],
+      "groupName": "commitlint",
+      "separateMajorMinor": false
     }
   ],
   "enabledManagers": [
