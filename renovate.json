@@ -12,6 +12,13 @@
       "groupName": "devcontainer tools",
       "schedule": ["before 6am on the first day of the month"],
       "automerge": false
+    },
+    {
+      "description": "CI lint tools: one PR, to merge alongside the repos' pre-commit hook PRs",
+      "matchManagers": ["custom.regex"],
+      "matchFileNames": [".github/workflows/lint.yml"],
+      "groupName": "lint tools",
+      "separateMajorMinor": false
     }
   ]
 }
