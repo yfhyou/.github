@@ -29,13 +29,9 @@
       "automerge": true
     },
     {
-      "description": "The commitlint hook and its config must be on the same commitlint major: one PR",
+      "description": "Group all pre-commit hook updates, majors included: the commitlint hook and its config must change major in the same PR",
       "matchManagers": ["pre-commit"],
-      "matchPackageNames": [
-        "alessandrojcm/commitlint-pre-commit-hook",
-        "@commitlint/config-conventional"
-      ],
-      "groupName": "commitlint",
+      "groupName": "pre-commit hooks",
       "separateMajorMinor": false
     }
   ],
