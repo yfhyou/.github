@@ -4,7 +4,10 @@
     "config:recommended",
     ":dependencyDashboard",
     ":semanticCommits",
-    ":enablePreCommit"
+    ":enablePreCommit",
+    ":configMigration",
+    "abandonments:recommended",
+    "helpers:pinGitHubActionDigestsToSemver"
   ],
   "schedule": ["before 6am on monday"],
   "timezone": "America/New_York",
@@ -15,6 +18,12 @@
       "description": "Our own images: no wait, and GHCR gives no release timestamps, so the 14-day hold would never lift",
       "matchPackageNames": ["ghcr.io/yfhyou/**"],
       "minimumReleaseAge": null
+    },
+    {
+      "description": "Our own reusable workflow stays on @main, so a central change reaches every repo at once",
+      "matchManagers": ["github-actions"],
+      "matchPackageNames": ["yfhyou/.github"],
+      "pinDigests": false
     },
     {
       "description": "Group all GitHub Actions updates",
