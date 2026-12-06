@@ -7,7 +7,7 @@ name: References
 
 on:
   schedule:
-    - cron: "0 12 * * 1"  # Monday 07:00/08:00 Eastern, after Renovate's before-6am window
+    - cron: "0 12 * * 1"  # Monday 07:00/08:00 Eastern
   workflow_dispatch:
   push:
     branches: [main]

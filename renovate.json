@@ -7,18 +7,17 @@
   ],
   "packageRules": [
     {
-      "description": "Devcontainer image tools: one grouped PR a month, always reviewed",
-      "matchFileNames": ["devcontainer/**"],
-      "groupName": "devcontainer tools",
-      "schedule": ["before 6am on the first day of the month"],
+      "description": "The toolchain: the devcontainer image and the CI lint workflow in one PR, merged with each repo's pre-commit hooks PR (homelab docs/decisions.md, Dependency updates: Renovate)",
+      "matchFileNames": ["devcontainer/**", ".github/workflows/lint.yml"],
+      "groupName": "toolchain",
+      "separateMajorMinor": false,
       "automerge": false
     },
     {
-      "description": "CI lint tools: one PR, to merge alongside the repos' pre-commit hook PRs",
-      "matchManagers": ["custom.regex"],
-      "matchFileNames": [".github/workflows/lint.yml"],
-      "groupName": "lint tools",
-      "separateMajorMinor": false
+      "description": "A new Ubuntu release renames the homelab-base tag, which homelab's Dockerfile then follows: its own PR",
+      "matchFileNames": ["devcontainer/Dockerfile"],
+      "matchDepNames": ["ubuntu"],
+      "groupName": "ubuntu"
     }
   ]
 }

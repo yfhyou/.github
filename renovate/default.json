@@ -9,7 +9,7 @@
     "abandonments:recommended",
     "helpers:pinGitHubActionDigestsToSemver"
   ],
-  "schedule": ["before 6am on monday"],
+  "schedule": ["on the first day of the month"],
   "timezone": "America/New_York",
   "labels": ["dependencies"],
   "minimumReleaseAge": "14 days",
@@ -38,7 +38,7 @@
       "automerge": true
     },
     {
-      "description": "Group all pre-commit hook updates, majors included: the commitlint hook and its config must change major in the same PR",
+      "description": "All pre-commit hooks, majors included, merged with the toolchain in .github (homelab docs/decisions.md, Dependency updates: Renovate)",
       "matchManagers": ["pre-commit"],
       "groupName": "pre-commit hooks",
       "separateMajorMinor": false
