@@ -76,12 +76,17 @@ jobs:
           sc="$RUNNER_TEMP/shellcheck-$SHELLCHECK_VERSION/shellcheck"
           "$sc" --version
           # Tracked shell scripts: by extension, or extensionless with a shell shebang.
+          shebang='^#! */[^ ]*/(env +)?(ba|da|k)?sh([[:space:]]|$)'
           files=()
           while IFS= read -r -d '' f; do
             case "${f##*/}" in
               *.sh | *.bash) files+=("$f") ;;
               *.*) ;;
-              *) head -n1 "$f" | grep -Eqs '^#! */[^ ]*/(env +)?(ba|da|k)?sh\b' && files+=("$f") ;;
+              *)
+                first=
+                IFS= read -r first < "$f" || true
+                [[ $first =~ $shebang ]] && files+=("$f")
+                ;;
             esac
           done < <(git ls-files -z)
           [ ${#files[@]} -eq 0 ] || "$sc" "${files[@]}"
