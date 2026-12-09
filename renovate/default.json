@@ -12,6 +12,8 @@
   "schedule": ["on the first day of the month"],
   "timezone": "America/New_York",
   "labels": ["dependencies"],
+  "assignees": ["yfhyou"],
+  "assignAutomerge": true,
   "minimumReleaseAge": "14 days",
   "packageRules": [
     {
