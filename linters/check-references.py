@@ -43,7 +43,7 @@ REF_SUFFIXES = (
     "md|txt|sh|py|ya?ml|j2|toml|cfg|conf|ini|json|service|timer|network|netdev|link|nft|rules"
 )
 PATH_RE = re.compile(
-    rf"(?<![\w/.~$:-])((?:\.{{1,2}}/)?[\w.-]+(?:/[\w.-]+)+\.(?:{REF_SUFFIXES}))(?![\w/-])"
+    rf"(?<![\w/.~$:-])((?:\.{{1,2}}/)?[\w.-]+(?:/[\w.-]+)+\.(?:{REF_SUFFIXES}))(?![\w/-]|\.\w)"
 )
 NUMBERED = r"(?:Phase|Step|Addon|Section|Part|Gate)\s+\d+[a-z]?|§\s*\d+(?:\.\d+)*"
 FILE_TOKEN = r"[\w./-]*[\w-]\.(?:md|txt)\b`?"
